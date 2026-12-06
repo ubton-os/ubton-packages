@@ -1,0 +1,27 @@
+Source: ubton-meta
+Section: metapackages
+Priority: optional
+Maintainer: Ubton OS Developers <jigneshshukla212@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/ubton-os/ubton-packages
+Rules-Requires-Root: no
+
+Package: ubton-meta
+Architecture: all
+Depends: ${misc:Depends},
+ ubton-base-files,
+ ubton-tweaks,
+ ubton-desktop,
+ ubton-firefox,
+ ubuntu-minimal,
+ linux-generic,
+ sudo,
+ ca-certificates,
+ curl,
+ gnupg
+Description: Ubton OS Feather desktop metapackage
+ Pulls in the complete installed-system profile: identity, low-memory
+ tuning, the IceWM desktop, tuned Firefox, an Ubuntu LTS kernel and the
+ minimal Ubuntu command-line base. It does not include the live session or
+ the installer.

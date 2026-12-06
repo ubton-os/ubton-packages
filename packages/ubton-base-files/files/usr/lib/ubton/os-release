@@ -1,0 +1,13 @@
+PRETTY_NAME="Ubton OS 1.0.0 (Feather)"
+NAME="Ubton OS"
+VERSION_ID="1.0.0"
+VERSION="1.0.0 (Feather)"
+VERSION_CODENAME=feather
+ID=ubton
+ID_LIKE="ubuntu debian"
+HOME_URL="https://github.com/ubton-os"
+SUPPORT_URL="https://github.com/ubton-os/ubton/issues"
+BUG_REPORT_URL="https://github.com/ubton-os/ubton/issues"
+PRIVACY_POLICY_URL="https://github.com/ubton-os/ubton/blob/main/PRIVACY.md"
+UBUNTU_CODENAME=noble
+LOGO=ubton-logo

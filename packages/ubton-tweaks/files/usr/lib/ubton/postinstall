@@ -1,0 +1,43 @@
+#!/bin/sh
+# Runs inside the installed target, from Calamares' shellprocess module.
+# Removes live-only packages and finishes the Ubton profile.
+set -eu
+
+export DEBIAN_FRONTEND=noninteractive
+
+# The core packages must survive the live-package purge.
+for pkg in ubton-meta ubton-base-files ubton-tweaks ubton-desktop ubton-firefox; do
+    if dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed'; then
+        apt-mark manual "$pkg" >/dev/null 2>&1 || true
+    fi
+done
+
+# Live session, installer and the live metapackage do not belong on disk.
+for pkg in ubton-live-meta ubton-installer calamares calamares-settings-ubuntu-common casper; do
+    if dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed'; then
+        apt-get purge -y "$pkg" >/dev/null 2>&1 || true
+    fi
+done
+apt-get autoremove --purge -y >/dev/null 2>&1 || true
+
+# Live-session leftovers.
+rm -rf /etc/ubton/live
+rm -f /etc/casper.conf
+rm -f /usr/share/applications/ubton-installer.desktop
+rm -f /etc/lightdm/lightdm.conf
+rm -f /etc/lightdm/lightdm.conf.d/70-ubton-live.conf
+
+# Core services and the graphical target.
+systemctl enable lightdm.service >/dev/null 2>&1 || true
+systemctl enable NetworkManager.service >/dev/null 2>&1 || true
+systemctl enable earlyoom.service >/dev/null 2>&1 || true
+systemctl set-default graphical.target >/dev/null 2>&1 || true
+
+if [ -d /usr/share/plymouth/themes/ubton ]; then
+    plymouth-set-default-theme ubton >/dev/null 2>&1 || true
+fi
+
+apt-get clean >/dev/null 2>&1 || true
+rm -rf /var/lib/apt/lists/*
+
+exit 0

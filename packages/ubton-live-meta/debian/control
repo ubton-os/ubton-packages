@@ -1,0 +1,26 @@
+Source: ubton-live-meta
+Section: metapackages
+Priority: optional
+Maintainer: Ubton OS Developers <jigneshshukla212@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/ubton-os/ubton-packages
+Rules-Requires-Root: no
+
+Package: ubton-live-meta
+Architecture: all
+Depends: ${misc:Depends},
+ ubton-meta,
+ ubton-installer,
+ casper,
+ plymouth,
+ plymouth-themes,
+ grub-common,
+ grub2-common,
+ parted,
+ rsync,
+ squashfs-tools
+Description: Ubton OS live session metapackage
+ Everything the ISO needs on top of the installed profile: casper, the
+ Calamares installer and its branding, Plymouth, and the partitioning tools
+ the installer calls. Calamares removes this package from the target.

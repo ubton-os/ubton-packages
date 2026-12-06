@@ -1,0 +1,16 @@
+Source: ubton-base-files
+Section: admin
+Priority: required
+Maintainer: Ubton OS Developers <jigneshshukla212@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/ubton-os/ubton-packages
+Rules-Requires-Root: no
+
+Package: ubton-base-files
+Architecture: all
+Depends: ${misc:Depends}, base-files
+Description: Ubton OS identity files
+ os-release, lsb-release, issue and issue.net for Ubton OS. The package
+ diverts the base-files originals so Ubuntu upgrades cannot replace the
+ distribution identity, and restores them on removal.

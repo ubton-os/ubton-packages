@@ -1,0 +1,2 @@
+# Kill a runaway browser tab before the desktop or Xorg dies.
+EARLYOOM_ARGS="-r 60 -m 8,4 -M 100000 --avoid '^(.*/)?(init|systemd|Xorg|lightdm|sshd|dbus-daemon|systemd-journald)$' --prefer '^(.*/)?(firefox|Web Content|Isolated Web Co|mpv|calamares)$'"

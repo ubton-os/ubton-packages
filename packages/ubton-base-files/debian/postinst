@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+# Point the well-known paths at the Ubton identity files. Relative targets
+# keep working when the root is mounted somewhere other than /.
+ln -sfn ubton/os-release /usr/lib/os-release
+ln -sfn ../usr/lib/ubton/os-release /etc/os-release
+ln -sfn ../usr/lib/ubton/lsb-release /etc/lsb-release
+ln -sfn ../usr/lib/ubton/issue /etc/issue
+ln -sfn ../usr/lib/ubton/issue.net /etc/issue.net
+
+exit 0

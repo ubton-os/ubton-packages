@@ -1,0 +1,10 @@
+dist/
+*.deb
+*.buildinfo
+*.changes
+*.dsc
+*.tar.*
+debian/.debhelper/
+debian/files
+debian/*.substvars
+__pycache__/

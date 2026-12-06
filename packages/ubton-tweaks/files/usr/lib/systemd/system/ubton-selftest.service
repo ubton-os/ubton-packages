@@ -1,0 +1,16 @@
+[Unit]
+Description=Ubton OS boot self-test
+Documentation=https://github.com/ubton-os/ubton
+ConditionKernelCommandLine=ubton.selftest=1
+After=local-fs.target
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/ubton/selftest
+StandardOutput=journal+console
+StandardError=journal+console
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

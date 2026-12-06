@@ -1,0 +1,9 @@
+files/etc/apt etc/
+files/etc/default etc/
+files/etc/security etc/
+files/etc/sysctl.d etc/
+files/etc/systemd etc/
+files/etc/udev etc/
+files/usr/lib/systemd/system/ubton-selftest.service usr/lib/systemd/system/
+files/usr/lib/ubton/selftest usr/lib/ubton/
+files/usr/lib/ubton/postinstall usr/lib/ubton/

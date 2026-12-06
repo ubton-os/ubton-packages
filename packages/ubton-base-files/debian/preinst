@@ -1,0 +1,18 @@
+#!/bin/sh
+# Divert the distribution identity files before unpacking ours.
+set -e
+
+FILES="/usr/lib/os-release /etc/os-release /etc/lsb-release /etc/issue /etc/issue.net"
+
+case "${1:-}" in
+    install|upgrade)
+        for f in $FILES; do
+            if [ ! -e "$f.ubton-orig" ] && [ ! -L "$f.ubton-orig" ]; then
+                dpkg-divert --package ubton-base-files \
+                    --divert "$f.ubton-orig" --rename "$f" >/dev/null 2>&1 || true
+            fi
+        done
+        ;;
+esac
+
+exit 0

@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+case "${1:-}" in
+    remove|purge)
+        for f in /etc/os-release /etc/lsb-release /etc/issue /etc/issue.net /usr/lib/os-release; do
+            rm -f "$f"
+            if [ -e "$f.ubton-orig" ] || [ -L "$f.ubton-orig" ]; then
+                dpkg-divert --package ubton-base-files \
+                    --rename --remove "$f" >/dev/null 2>&1 || true
+            fi
+        done
+        ;;
+esac
+
+exit 0

@@ -1,0 +1,24 @@
+Source: ubton-tweaks
+Section: admin
+Priority: optional
+Maintainer: Ubton OS Developers <jigneshshukla212@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/ubton-os/ubton-packages
+Rules-Requires-Root: no
+
+Package: ubton-tweaks
+Architecture: all
+Depends: ${misc:Depends},
+ systemd,
+ udev,
+ procps,
+ kmod,
+ zram-generator,
+ earlyoom,
+ unattended-upgrades,
+ initramfs-tools
+Description: Ubton OS low-memory and old-disk tuning
+ zram swap, earlyoom policy, sysctl values, journald and coredump limits,
+ I/O scheduler rules, unattended security upgrades, the installed-system
+ post-install script and the boot self-test used by the ISO pipeline.

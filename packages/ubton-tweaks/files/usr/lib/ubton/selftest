@@ -1,0 +1,59 @@
+#!/bin/sh
+# Boot self-test, enabled by the ubton.selftest=1 kernel argument.
+# Prints a single UBTON_SELFTEST_OK marker for the QEMU harness.
+set -u
+
+fail=0
+say() { printf 'UBTON_SELFTEST: %s\n' "$*"; }
+
+say "start"
+say "kernel $(uname -r)"
+
+# shellcheck disable=SC1091
+. /etc/os-release 2>/dev/null || true
+if [ "${ID:-}" != "ubton" ]; then
+    say "FAIL os-release ID=${ID:-missing}"
+    fail=1
+fi
+
+for cmd in icewm tint2 pcmanfm lxterminal lightdm firefox rofi yad; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        say "FAIL missing command $cmd"
+        fail=1
+    fi
+done
+
+for path in \
+    /etc/firefox/policies/policies.json \
+    /usr/lib/firefox/distribution/extensions/uBlock0@raymondhill.net.xpi \
+    /usr/share/xsessions/ubton.desktop \
+    /usr/share/plymouth/themes/ubton/ubton.plymouth \
+    /usr/share/ubton/startpage/index.html
+do
+    if [ ! -s "$path" ]; then
+        say "FAIL missing $path"
+        fail=1
+    fi
+done
+
+if dpkg-query -W -f='${Status}' snapd 2>/dev/null | grep -q 'install ok installed'; then
+    say "FAIL snapd is installed"
+    fail=1
+fi
+
+mem=$(awk '/MemTotal/ {printf "%d", $2 / 1024}' /proc/meminfo 2>/dev/null || echo 0)
+say "memory ${mem} MB"
+say "packages $(dpkg-query -W -f='${Package}\n' 2>/dev/null | wc -l)"
+
+if command -v firefox >/dev/null 2>&1; then
+    say "firefox $(firefox --version 2>/dev/null | head -n1)"
+fi
+
+if [ "$fail" -eq 0 ]; then
+    say "ok"
+    echo "UBTON_SELFTEST_OK"
+else
+    say "failed"
+    echo "UBTON_SELFTEST_FAILED"
+fi
+exit "$fail"
