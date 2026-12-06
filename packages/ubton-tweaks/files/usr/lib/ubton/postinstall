@@ -26,6 +26,7 @@ rm -f /etc/casper.conf
 rm -f /usr/share/applications/ubton-installer.desktop
 rm -f /etc/lightdm/lightdm.conf
 rm -f /etc/lightdm/lightdm.conf.d/70-ubton-live.conf
+rm -f /etc/sudoers.d/90-ubton-live
 
 # Core services and the graphical target.
 systemctl enable lightdm.service >/dev/null 2>&1 || true
