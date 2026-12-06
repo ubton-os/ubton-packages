@@ -14,7 +14,7 @@ Depends: ${misc:Depends},
  udev,
  procps,
  kmod,
- zram-generator,
+ systemd-zram-generator,
  earlyoom,
  unattended-upgrades,
  initramfs-tools
